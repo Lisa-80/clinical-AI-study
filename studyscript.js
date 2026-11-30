@@ -343,6 +343,8 @@ window.showCase = function (index) {
   const transcript = transcriptRows.find((t) => t.caseID === currentCaseID);
 
   window.currentTranscript = transcript;
+  transcriptViewed = false;
+  transcriptOpenCount = 0;
 
   document.getElementById("presentation").textContent =
     currentRows[0].presentation;
