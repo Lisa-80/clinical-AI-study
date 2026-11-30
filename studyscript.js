@@ -1455,7 +1455,13 @@ window.openChat = function () {
             `;
   });
 
-  document.getElementById("chatModal").style.display = "flex";
+document.getElementById(
+    "chatModal"
+).style.display = "flex";
+
+requestAnimationFrame(() => {
+    chatWindow.scrollTop = 0;
+});
 };
 
 window.closeChat = function () {
