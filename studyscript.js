@@ -913,10 +913,32 @@ async function loadStudy() {
 loadStudy();
 
 // hide years in residency for non-residents
-document.getElementById("demoResident").addEventListener("change", function () {
-  document.getElementById("residentYearSection").style.display =
-    this.value === "Yes" ? "block" : "none";
-});
+document.getElementById("demoResident")
+    .addEventListener("change", function () {
+
+        const isResident =
+            this.value === "Yes";
+
+        document.getElementById(
+            "residentYearSection"
+        ).style.display =
+            isResident
+                ? "block"
+                : "none";
+
+        document.getElementById(
+            "yearsPracticeSection"
+        ).style.display =
+            isResident
+                ? "none"
+                : "block";
+
+        if (isResident) {
+            document.getElementById(
+                "demoYearsPractice"
+            ).value = "";
+        }
+    });
 
 document.getElementById("demographicsNextBtn").onclick = async function () {
   console.log("Continue clicked");
