@@ -838,8 +838,3 @@ input[type=text]{
     border-radius:8px;
     margin-bottom:16px;
 }
-
-#giftCardEmail {
-    width: 100%;
-    box-sizing: border-box;
-}
