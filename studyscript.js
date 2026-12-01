@@ -1368,11 +1368,6 @@ document.getElementById("finalSubmitBtn").onclick = async function () {
             <h2>
                 Thank You
             </h2>
-
-            <p>
-                Your responses have been successfully recorded.
-            </p>
-
             <p>
                 Your compensation information has been received.
             </p>
