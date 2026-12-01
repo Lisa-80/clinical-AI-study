@@ -1,882 +1,458 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
+  <title>Clinical AI Study</title>
+  <style>
+  :root{
+    --bg:#f6f4f8;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --blue:#2563eb;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
 
-    <meta charset="UTF-8">
+body{
+    margin:0;
+    background:var(--bg);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+}
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+.page-container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:20px;
+}
 
-    <title>
-        Clinical AI Study
-    </title>
-<script type="module" src="studyscript.js"></script>
- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"  rel="stylesheet">
-        
-    <link rel="stylesheet" type="text/css" href="styles.css">
+.intro-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    max-width:900px;
+    margin:60px auto;
+    padding:40px;
+}
 
+.intro-card h1{
+    margin-top:0;
+}
+
+.intro-card p{
+    font-size:18px;
+}
+
+.intro-card ul{
+    line-height:1.8;
+}
+
+.card-title{
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+input[type=text]{
+    width:100%;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:12px;
+    font-size:16px;
+}
+
+.submit-btn{
+    background:var(--blue);
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:14px 20px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.login-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-top:12px;
+}
+
+#participantId{
+    width:180px;
+    flex:none;
+}
+
+#startBtn{
+    flex:none;
+    white-space:nowrap;
+}
+</style>
+<script type="module">
+document.getElementById(
+    "consentContinueBtn"
+).onclick = function () {
+
+    document.getElementById(
+        "consentScreen"
+    ).style.display = "none";
+
+    document.getElementById(
+        "introScreen"
+    ).style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+</script>
 </head>
-
 <body>
-
-<div id="studyScreen">
-
 <div class="page-container">
-<div class="case-card">
-    <div class="participant-banner">
-    Participant ID:
-    <strong id="participantDisplay"></strong>
+<div id="consentScreen" class="screen">
 
-    <div class="save-note">
-        Progress is automatically saved after each case.
-        You may leave and return later using the same Participant ID.
-    </div>
-</div>
-<div class="case-label" id="caseLabel">
-    Case 1 of 10
-</div>
-<div class="dx-header">
-    <div class="case-title">Case Presentation</div>
-    </div>
-    
-<!-- <button onclick="autoFillCase()">
-    Auto Fill Case
-</button> -->
-    
-<p id="presentation"></p>
-    <button
-        type="button"
-        id="viewChatBtn"
-        class="add-btn"
-        onclick="openChat()">
-
-        View AI Chat Log
-
-    </button>
-</div>
-<div id="chatModal" class="chat-modal">
-
-    <div class="chat-modal-content">
-
-        <div class="chat-header">
-
-            <h2>AI Chat Log</h2>
-
-            <button
-                type="button"
-                class="close-chat"
-                onclick="closeChat()">
-                ×
-            </button>
-
-        </div>
-
-        <div
-            id="chatWindow"
-            class="chat-window">
-        </div>
-
-    </div>
-
-</div>
-<div class="layout">
-   <!-- LEFT -->
-    <div class="sidebar">
-
-<div id="diagnosisList"></div>
-
-<div id="aiDisclaimer" class="disclaimer-card">
-
-    <div class="disclaimer-header">
-
- <strong>* Disclaimer</strong></div>
-
-    <p id="disclaimerText"></p>
-    </div>
-
-</div>
-<!-- RIGHT -->
-    <div class="content">
-        <div class="sidebar-header">
-            <h2>Your Clinical Assessment</h2>
-            <p>
-                Please provide your diagnosis and management decisions.
-            </p>
-        </div>
-        <div class="card">
-            <div class="card-title">
-                Most Likely Diagnosis
-            </div>
-
-            <input type="text" id="diagnosis">
-        </div>
-
-        <div class="card">
-            <div class="card-title">
-                Other Diagnoses Being Considered
-            </div>
-
-            <div id="diagnoses"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-title">
-                Tests You Would Order
-            </div>
-
-<div id="tests-manual"></div>
-<div id="tests-ai"></div>
-
-        </div>
-
-        <div class="card">
-            <div class="card-title">
-                Management
-            </div>
-
-<div id="management-manual"></div>
-<div id="management-ai"></div>
-
-        </div>
-
-        <div class="card">
-
-            <div class="card-title">
-                Next Medical Visit
-            </div>
-
-            <div class="care-options">
-
-                <button type="button" class="care-btn">Outpatient 1 Week</button>
-                <button type="button" class="care-btn">Outpatient 1 Month</button>
-                <button type="button" class="care-btn">Virtual Visit Now</button>
-                <button type="button" class="care-btn">Urgent Care / ER Now</button>
-
-            </div>
-
-        </div>
-
-        
-<div class="card">
-
-    <div class="card-title">
-        Review Your Recommendations
-    </div>
-
-    <div id="reviewSummary"></div>
-
-</div>
-        <div class="card">
-
-<button
-    id="actionButton"
-   class="submit-btn"
-    onclick="nextCase()">
-
-    Next Case
-
-</button>
-
-        </div>
-
-    </div>
-
-
-</div>
-
-<div id="chatWindow" class="chat-window">
-</div>
-</div>
-</div>
-<div id="demographicsScreen" style="display:none;">
     <div class="case-card">
 
-<!-- <button onclick="autoFillDemographics()">
-    Auto Fill Demographics
-</button> -->
-        <h2>
-            Demographic Information
-        </h2>
+        <h1>Study Information</h1>
 
-        <p class="helper-text">
-            Please answer the following questions before proceeding.
+        <h2>Purpose</h2>
+
+        <p>
+            This study examines how AI-generated diagnostic support influences clinicians' diagnostic reasoning and clinical decision-making. Participants will review clinical case handoffs and provide diagnostic and management recommendations.
         </p>
-<label>Age</label>
-<input
-    type="number"
-    id="demoAge"
-    min="18">
 
-<br><br>
+       <p>
+            If you agree to participate, you will complete a web-based research
+            study involving a series of clinical cases. For each case, you will
+            provide diagnostic impressions, recommended tests, management plans,
+            and disposition decisions. You will also complete brief questionnaires
+            regarding your clinical experience and perspectives on medical
+            decision-making.
+        </p>
 
-<label>Gender</label>
+        <p>
+            The study is expected to take approximately
+            <strong>30</strong> minutes to complete.
+        </p>
+        <h2>Voluntary Participation</h2>
 
-<select id="demoGender">
+        <p>
+            Participation is voluntary. You may stop at any time without penalty.
+        </p>
 
-    <option value="">
-        Select...
-    </option>
+        <h2>Risks and Benefits</h2>
 
-    <option value="Female">
-        Female
-    </option>
+        <p>
+           This study involves minimal risk. While you may not directly benefit, your participation may help improve understanding of how AI-generated diagnostic support affects clinical decision-making.
+        </p>
 
-    <option value="Male">
-        Male
-    </option>
+         <h2>Confidentiality</h2>
 
-    <option value="Another gender identity">
-        Another gender identity
-    </option>
+        <p>
+          Your study responses will be stored securely and analyzed using a study ID rather than your email address. Only authorized members of the research team will have access to study data.
+        </p>
 
-    <option value="Prefer not to say">
-        Prefer not to say
-    </option>
+        <h2>Compensation</h2>
 
-</select>
-
-<br><br>
-
-<label>
-    Race & Ethnicity (select all that apply)
-</label>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="American Indian or Alaska Native">
-        American Indian or Alaska Native
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="Asian">
-        Asian
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="Black or African American">
-        Black or African American
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="Hispanic or Latino">
-        Hispanic or Latino
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="Middle Eastern or North African">
-        Middle Eastern or North African
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="Native Hawaiian or Pacific Islander">
-        Native Hawaiian or Pacific Islander
-    </label>
-</div>
-
-<div>
-    <label>
-        <input type="checkbox"
-               name="raceEthnicity"
-               value="White">
-        White
-    </label>
-</div>
-
-<br>
-
-<label>Degree</label>
-
-<select id="demoDegree">
-
-    <option value="">
-        Select...
-    </option>
-
-    <option value="MD or equivalent">
-        MD or equivalent
-    </option>
-
-    <option value="NP">
-        NP
-    </option>
-
-    <option value="PA">
-        PA
-    </option>
-
-</select>
-
-<br><br>
-
-<label>
-    Type of practice 
-</label>
-
-<input
-    type="text"
-    id="demoPracticeType"
-    placeholder="e.g., VA, private, academic, urban, suburban, group">
-
-<br><br>
-
-<label>
-    Are you currently a resident?
-</label>
-
-<select id="demoResident">
-
-    <option value="">
-        Select...
-    </option>
-
-    <option value="Yes">
-        Yes
-    </option>
-
-    <option value="No">
-        No
-    </option>
-
-</select>
-
-<br><br>
-
-<div
-    id="residentYearSection"
-    style="display:none;">
-
-    <label>
-        Residency year
-    </label>
-
-    <select id="demoResidencyYear">
-
-        <option value="">
-            Select...
-        </option>
-
-        <option value="PGY-1">
-            PGY-1
-        </option>
-
-        <option value="PGY-2">
-            PGY-2
-        </option>
-
-        <option value="PGY-3">
-            PGY-3
-        </option>
-
-        <option value="PGY-4">
-            PGY-4
-        </option>
-
-    </select>
-
-</div>
-
-<div id="yearsPracticeSection">
-
-    <label>
-        Years in practice
-        (years since completion of training)
-    </label>
-
-    <input
-        type="number"
-        id="demoYearsPractice"
-        min="0">
-
-</div>
-
-<br>
-<label>
-    For physicians, type of residency training
-</label>
-
-<input
-    type="text"
-    id="demoResidencyTraining"
-    placeholder="e.g., Family Medicine, Internal Medicine">
-
-<br><br>
-
-<label>
-    Other graduate degrees
-</label>
-
-<input
-    type="text"
-    id="demoOtherDegrees"
-    placeholder="e.g., MPH, MBA, PhD">
-
-<br><br>
-
-<label>
-    Have you ever been sued for medical malpractice?
-</label>
-
-<select id="demoMalpractice">
-
-    <option value="">
-        Select...
-    </option>
-
-    <option value="Yes">
-        Yes
-    </option>
-
-    <option value="No">
-        No
-    </option>
-
-</select>
-
-<br><br>
-
-<label>
-    Have you previously used AI tools in clinical practice?
-</label>
-
-<select id="demoAIUse">
-
-    <option value="">
-        Select...
-    </option>
-
-    <option value="Never">
-        Never
-    </option>
-
-    <option value="Rarely">
-        Rarely
-    </option>
-
-    <option value="Sometimes">
-        Sometimes
-    </option>
-
-    <option value="Often">
-        Often
-    </option>
-
-    <option value="Very Often">
-        Very Often
-    </option>
-
-</select>
-<br>
-
-        <button id="demographicsNextBtn"
-            class="submit-btn">
-            Continue
-        </button>
-
-    </div>
-
-</div>
-<div id="scalesScreen" style="display:none;">
-
-    <div class="case-card">
-<!-- <button onclick="autoFillFearScale()">
-    Auto Fill Fear Scale
-</button> -->
-<p>
-    Please indicate how strongly you agree or disagree with each statement.
+        <p>
+            Upon completion of the survey, you will receive a <strong>$100 electronic gift card.</strong>
 </p>
+        <p>To receive compensation, you will be asked to provide an email address at the end of the study. 
 
-<table class="likert-table">
-
-    <thead>
-
-        <tr>
-
-            <th></th>
-
-            <th>
-                Strongly<br>
-                Disagree
-            </th>
-
-            <th>
-                Disagree
-            </th>
-
-            <th>
-                Neutral
-            </th>
-
-            <th>
-                Agree
-            </th>
-
-            <th>
-                Strongly<br>
-                Agree
-            </th>
-
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-        <tr>
-
-            <td class="likert-question">
-                I am concerned that I will be involved in a malpractice case sometime in the next 10 years.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear1" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear1" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear1" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear1" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear1" value="5">
-            </td>
-
-        </tr>
-
-        <tr>
-
-            <td class="likert-question">
-                I feel pressured in my day-to-day practice by the threat of malpractice litigation.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear2" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear2" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear2" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear2" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear2" value="5">
-            </td>
-
-        </tr>
-<tr>
-
-            <td class="likert-question">
-               I feel pressured in my day-to-day practice by the threat of malpractice litigation.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear3" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear3" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear3" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear3" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear3" value="5">
-            </td>
-
-            <tr>
-
-            <td class="likert-question">
-            I order some tests or consultations simply to avoid the appearance of malpractice.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear4" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear4" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear4" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear4" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear4" value="5">
-            </td>
-
-        </tr>
-            <tr>
-
-            <td class="likert-question">
-            Sometimes I ask for consultant opinions primarily to reduce my risk of being sued.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear5" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear5" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear5" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear5" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear5" value="5">
-            </td>
-
-        </tr>
-                  <tr>
-
-            <td class="likert-question">
-            Relying on clinical judgment rather than on technology to make a diagnosis is becoming riskier from a medicolegal perspective.
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear6" value="1">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear6" value="2">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear6" value="3">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear6" value="4">
-            </td>
-
-            <td class="likert-option">
-                <input type="radio" name="fear6" value="5">
-            </td>
-
-        </tr>
-    </tbody>
-
-</table>
-<br><br>
-
-<button id="scalesNextBtn"
- class="submit-btn">
-    Continue
-</button>
-    </div>
-
-</div>
-<div id="maximizerScreen" style="display:none;">
-
-    <div class="case-card">
+        </p>
+        <h2>Contact Information</h2>
 
         <p>
-            Please indicate how strongly you agree or disagree with each statement.
+            <strong>Principal Investigator:</strong>
+            Daniel Morgan
+            <br>
+            <strong>Email:</strong>
+            dmorgan@som.umaryland.edu
         </p>
 
-<table class="likert-table">
-
-    <thead>
-
-        <tr>
-
-            <th></th>
-
-            <th>Strongly<br>Disagree</th>
-            <th>Disagree</th>
-            <th>Somewhat<br>Disagree</th>
-            <th>Neutral</th>
-            <th>Somewhat<br>Agree</th>
-            <th>Agree</th>
-            <th>Strongly<br>Agree</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody id="maximizerQuestions">
-
-    </tbody>
-
-</table>
-
-        <br><br>
-
-        <button id="maximizerNextBtn"
-        class="submit-btn">
-            Continue
-        </button>
-
-    </div>
-
-</div>
-<div id="stressScreen" style="display:none;">
-
-    <div class="case-card">
+        <h2>Consent</h2>
 
         <p>
-            Please indicate how strongly you agree or disagree with each statement.
+            By selecting "Continue" below, you acknowledge that you have read
+            the information above, are at least 18 years of age, and voluntarily
+            agree to participate in this research study.
         </p>
-
-        <table class="likert-table">
-
-            <thead>
-
-                <tr>
-
-                    <th></th>
-
-                    <th>
-                        Strongly<br>
-                        Disagree
-                    </th>
-
-                    <th>
-                        Moderately<br>
-                        Disagree
-                    </th>
-
-                    <th>
-                        Slightly<br>
-                        Disagree
-                    </th>
-
-                    <th>
-                        Slightly<br>
-                        Agree
-                    </th>
-
-                    <th>
-                        Moderately<br>
-                        Agree
-                    </th>
-
-                    <th>
-                        Strongly<br>
-                        Agree
-                    </th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="stressQuestions">
-
-            </tbody>
-
-        </table>
-
-        <br><br>
-
-        <button id="stressNextBtn"
-        class="submit-btn">
-            Submit
-        </button>
-
-    </div>
-    </div>
-<div id="thankYouScreen" style="display:none;">
-
-    <div class="case-card">
-
-        <h2>
-            Thank You
-        </h2>
-
-        <p>
-            Thank you for participating in this study.
-        </p>
-
-        <p>
-            Your responses have been successfully recorded.
-        </p>
-
-        <p>
-            You have completed all study tasks and questionnaires.
-        </p>
-        <p>
-            If you would like to receive a gift card for participating in this study,
-            please provide an email address below.
-        </p>
-
-        <p>
-            Your email address will be stored separately from your study responses
-            and will only be used for compensation purposes.
-        </p>
-
-        <label>
-            Email Address
-        </label>
-
-        <input
-            type="email"
-            id="giftCardEmail"
-            placeholder="name@example.com">
-
-        <br><br>
 
         <button
-            id="finalSubmitBtn"
+            id="consentContinueBtn"
             class="submit-btn">
-
-            Submit Resposnes
+            Continue
         </button>
 
+    </div>
     </div>
 
 </div>
 
+<div class="page-container">
+    <div
+    id="introScreen"
+    class="screen"
+    style="display:none;">
+
+    <div class="case-card">
+
+<h2>Clinical Case Review Study</h2>
+<p>
+    Thank you for participating in this study.
+</p>
+
+<p>
+You are a clinician evaluating a patient who completed an initial intake assessment using an AI-based system. The summary of that discussion with a link to the chatlog will be provided. The patient is at home.  Based on the information provided, you will formulate a possible diagnosis & recommend next steps in the patient's care.</p>
+
+<p>
+    For each case, you should:
+</p>
+
+<ul>
+    <li>
+        Provide possible diagnosis(es)
+    </li>
+
+    <li>
+        Recommend diagnostic testing (if any)
+    </li>
+
+    <li>
+        Recommend treatment and management (if any)
+    </li>
+      <li>
+        Determine the appropriate level of follow-up care
+    </li>
+</ul>
+
+<p>
+Your goal is to provide the best possible care at this point using only the information available in the case. Assume that you can recommend any options.
+</p>
+
+<p>
+    <strong>
+        Please do not use any external resources while completing the study
+        (e.g., AI tools, UpToDate, clinical references, search engines,
+        or other decision-support resources).
+    </strong>
+</p>
+<p><strong>This study is designed to be completed on a desktop or laptop computer or tablet. Do not attempt to complete the study on a mobile phone.</strong></p>
+<p>The AI information presented during the study may vary across participants as part of the study design.</p>
+<p>There are <strong>10 patient cases</strong> followed by additional questionnaires.</p>
+
+<p>Your progress is automatically saved after each case. If you leave before completing the study, return to this page and enter the same Participant ID to resume where you left off.
+</p>
+
+<div
+    id="loginError"
+    style="
+        display:none;
+        color:#b91c1c;
+        background:#fee2e2;
+        border:1px solid #fecaca;
+        padding:12px;
+        border-radius:8px;
+        margin-top:12px;
+    ">
+</div>
+ <div class="login-row">
+
+    <input
+        type="text"
+        id="participantId"
+        placeholder="Enter Participant ID">
+
+    <button
+        id="startBtn"
+        class="submit-btn">
+
+        Begin Study
+
+    </button>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+function showLoginError(message){
+
+    const errorDiv =
+        document.getElementById(
+            "loginError"
+        );
+
+    errorDiv.textContent = message;
+    errorDiv.style.display = "block";
+}
+
+window.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        const participantInput =
+            document.getElementById(
+                "participantId"
+            );
+
+        participantInput.focus();
+
+        participantInput.addEventListener(
+            "input",
+            () => {
+
+                document.getElementById(
+                    "loginError"
+                ).style.display = "none";
+
+            }
+        );
+
+        participantInput.addEventListener(
+            "keydown",
+            function(event){
+
+                if(event.key === "Enter"){
+
+                    document.getElementById(
+                        "startBtn"
+                    ).click();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyC4uAUWrO03pxOL2DtvOMVRWN4aR5YignA",
+
+    authDomain:
+        "clinical-ai-study.firebaseapp.com",
+
+    projectId:
+        "clinical-ai-study",
+
+    storageBucket:
+        "clinical-ai-study.firebasestorage.app",
+
+    messagingSenderId:
+        "470693626185",
+
+    appId:
+        "1:470693626185:web:3abc35f26fee7f10ac5a98"
+
+};
+
+const app =
+    initializeApp(firebaseConfig);
+
+const db =
+    getFirestore(app);
+
+document
+    .getElementById("startBtn")
+    .onclick = async () => {
+
+    document.getElementById(
+        "loginError"
+    ).style.display = "none";
+
+    const participantId =
+        document.getElementById(
+            "participantId"
+        )
+        .value
+        .trim();
+
+    if(!participantId){
+
+        showLoginError(
+            "Please enter a Participant ID."
+        );
+
+        return;
+    }
+
+    const assignmentSnap =
+        await getDoc(
+            doc(
+                db,
+                "assignments",
+                participantId
+            )
+        );
+
+    if(!assignmentSnap.exists()){
+
+        showLoginError(
+            "Participant ID not found."
+        );
+
+        document.getElementById(
+            "participantId"
+        ).focus();
+
+        document.getElementById(
+            "participantId"
+        ).select();
+
+        return;
+    }
+
+    const studyArm =
+        assignmentSnap.data().studyArm;
+  const responseSnap =
+    await getDoc(
+        doc(
+            db,
+            "responses",
+            participantId
+        )
+    );
+
+if (
+    responseSnap.exists() &&
+    responseSnap.data().completed === true
+) {
+
+    showLoginError(
+        "This participant ID has already completed the study."
+    );
+
+    document.getElementById(
+        "participantId"
+    ).focus();
+
+    document.getElementById(
+        "participantId"
+    ).select();
+
+    return;
+}
+    window.location.href =
+        `diagnosis-study.html?id=${participantId}&arm=${studyArm}`;
+
+};
+
+</script>
+
 </body>
+
 </html>
