@@ -103,8 +103,7 @@ function shuffle(array) {
   return arr;
 }
 
-let caseOrder = shuffle(Array.from({ length: totalCases }, (_, i) => i + 1));
-
+let caseOrder = [];
 /**
  * Saves participant responses for the current case,
  * including diagnosis, testing decisions, management,
@@ -621,6 +620,7 @@ import {
   setDoc,
   getDoc,
   deleteDoc,
+  runTransaction,
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -863,53 +863,104 @@ window.submitCase = async function () {
 
 /**Load partially completed */
 async function loadStudy() {
-  const snapshot = await getDoc(doc(db, "studyProgress", participantId));
+  const progressRef = doc(db, "studyProgress", participantId);
 
-  if (snapshot.exists()) {
-    const data = snapshot.data();
+  try {
+    // Save the randomized order before displaying the first case.
+    const data = await runTransaction(db, async (transaction) => {
+      const snapshot = await transaction.get(progressRef);
 
+      if (snapshot.exists()) {
+        const existing = snapshot.data();
+
+        // Reuse an existing order, never reshuffle it.
+        if (Array.isArray(existing.caseOrder) &&
+            existing.caseOrder.length === totalCases) {
+          return existing;
+        }
+
+        // Repair an older progress record missing its order
+        // only if no cases have been completed.
+        if ((existing.responses || []).length > 0 ||
+            (existing.currentCase || 1) > 1 ||
+            (existing.stage && existing.stage !== "cases")) {
+          throw new Error("Existing progress has no valid case order.");
+        }
+
+        const newOrder = shuffle(
+          Array.from({ length: totalCases }, (_, i) => i + 1)
+        );
+
+        transaction.update(progressRef, { caseOrder: newOrder });
+        return { ...existing, caseOrder: newOrder };
+      }
+
+      // New participant: create and persist one randomized order.
+      const newOrder = shuffle(
+        Array.from({ length: totalCases }, (_, i) => i + 1)
+      );
+
+      const initialData = {
+        participantId,
+        studyArm,
+        currentCase: 1,
+        caseOrder: newOrder,
+        responses: [],
+        completed: false,
+        stage: "cases",
+        updated: new Date().toISOString()
+      };
+
+      transaction.set(progressRef, initialData);
+      return initialData;
+    });
+
+    // Restore the participant's saved state.
+    caseOrder = data.caseOrder;
+    currentCase = data.currentCase || 1;
+    caseResponses = data.responses || [];
+
+    // Preserve your existing post-case questionnaire flow.
     switch (data.stage) {
       case "demographics":
         document.getElementById("studyScreen").style.display = "none";
-
         document.getElementById("demographicsScreen").style.display = "block";
         return;
 
       case "fear":
         document.getElementById("studyScreen").style.display = "none";
-
         document.getElementById("scalesScreen").style.display = "block";
         return;
 
       case "maximizer":
         document.getElementById("studyScreen").style.display = "none";
-
         document.getElementById("maximizerScreen").style.display = "block";
         return;
 
       case "stress":
         document.getElementById("studyScreen").style.display = "none";
-
         document.getElementById("stressScreen").style.display = "block";
         return;
 
       case "compensation":
         document.getElementById("studyScreen").style.display = "none";
-
         document.getElementById("thankYouScreen").style.display = "block";
         return;
     }
 
-    currentCase = data.currentCase || 1;
-    caseResponses = data.responses || [];
-    caseOrder = data.caseOrder || caseOrder;
-
+    // Display the case only after Firestore confirms the order.
     showCase(currentCase - 1);
-  } else {
-    showCase(0);
+
+  } catch (error) {
+    console.error("Failed to initialize study:", error);
+
+    document.getElementById("studyScreen").style.display = "none";
+
+    alert(
+      "Unable to load your study. Please check your connection and try again."
+    );
   }
 }
-
 loadStudy();
 
 // hide years in residency for non-residents
