@@ -838,3 +838,8 @@ input[type=text]{
     border-radius:8px;
     margin-bottom:16px;
 }
+/* Keep + and × buttons right-aligned when the input is hidden */
+#tests-manual .dynamic-row .inline-add-btn:first-of-type,
+#management-manual .dynamic-row .inline-add-btn:first-of-type {
+    margin-left: auto;
+}
