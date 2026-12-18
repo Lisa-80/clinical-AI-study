@@ -915,6 +915,16 @@ async function loadStudy() {
       return initialData;
     });
 
+    // Prevent completed participants from restarting.
+if (data.completed === true || data.stage === "completed") {
+  document.getElementById("studyScreen").style.display = "none";
+
+  alert(
+    "You have already completed this study. Thank you for participating."
+  );
+
+  return;
+}
     // Restore the participant's saved state.
     caseOrder = data.caseOrder;
     currentCase = data.currentCase || 1;
