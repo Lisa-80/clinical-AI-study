@@ -1400,8 +1400,16 @@ document.getElementById("finalSubmitBtn").onclick = async function () {
     },
   );
 
-  await deleteDoc(doc(db, "studyProgress", participantId));
-
+await setDoc(
+  doc(db, "studyProgress", participantId),
+  {
+    completed: true,
+    stage: "completed",
+    completedAt: new Date().toISOString()
+  },
+  { merge: true }
+);
+  
   await setDoc(
     doc(db, "postStudy", participantId),
     {
