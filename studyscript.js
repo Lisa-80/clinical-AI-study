@@ -19,7 +19,7 @@ let currentCase = 1;
 let caseStartTime = Date.now();
 
 const params = new URLSearchParams(window.location.search);
-let studyArm = params.get("arm");
+let studyArm = null;
 let participantId = params.get("id");
 window.addEventListener("DOMContentLoaded", () => {
   const participantDisplay = document.getElementById("participantDisplay");
@@ -866,6 +866,13 @@ async function loadStudy() {
   const progressRef = doc(db, "studyProgress", participantId);
 
   try {
+        // Load the assigned arm from Firestore, not the URL.
+    await loadParticipantArm();
+
+    // Confirm the assignment is a recognized study arm.
+    if (!Object.hasOwn(armConfig, studyArm)) {
+      throw new Error("Invalid study-arm assignment.");
+    }
     // Save the randomized order before displaying the first case.
     const data = await runTransaction(db, async (transaction) => {
       const snapshot = await transaction.get(progressRef);
