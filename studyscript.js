@@ -667,6 +667,48 @@ async function saveProgress() {
   );
 }
 
+async function saveCaseSafely(caseNumber, response) {
+  const progressRef = doc(db, "studyProgress", participantId);
+
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(progressRef);
+
+    if (!snapshot.exists()) {
+      throw new Error("Study progress not found.");
+    }
+
+    const data = snapshot.data();
+
+    // Prevent completed participants from submitting.
+    if (data.completed === true) {
+      throw new Error("Study already completed.");
+    }
+
+    // Prevent an outdated browser tab from submitting.
+    if (data.currentCase !== caseNumber) {
+      throw new Error("This case has already been submitted.");
+    }
+
+    const savedResponses = data.responses || [];
+
+    // Check for an existing response to this case.
+    if (
+      savedResponses.some(
+        (r) => r.caseNumber === caseNumber
+      )
+    ) {
+      throw new Error("Duplicate case submission.");
+    }
+
+    // Save the response and advance progress atomically.
+    transaction.update(progressRef, {
+      responses: [...savedResponses, response],
+      currentCase: caseNumber + 1,
+      updated: new Date().toISOString()
+    });
+  });
+}
+
 function validateDemographics() {
   const age = Number(document.getElementById("demoAge").value);
 
