@@ -997,62 +997,6 @@ window.submitCase = async function () {
   }
 };
 
-    // document.body.innerHTML = `
-    //     <div style="
-    //         display:flex;
-    //         flex-direction:column;
-    //         justify-content:center;
-    //         align-items:center;
-    //         height:100vh;
-    //         background:#f6f4f8;
-    //         font-family:Inter,sans-serif;
-    //     ">
-    //         <h1>Thank You</h1>
-    //         <p>Your response has been successfully recorded.</p>
-    //     </div>
-    // `;
-
-    await setDoc(
-      doc(db, "studyProgress", participantId),
-      {
-        stage: "demographics",
-      },
-      {
-        merge: true,
-      },
-    );
-
-    await setDoc(
-      doc(db, "studyProgress", participantId),
-      {
-        stage: "demographics",
-      },
-      {
-        merge: true,
-      },
-    );
-
-    document.getElementById("studyScreen").style.display = "none";
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-
-    document.getElementById("demographicsScreen").style.display = "block";
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-
-    return;
-  } catch (error) {
-    console.error(error);
-
-    alert("Submission failed. Check the browser console.");
-  }
-};
-
 /**Load partially completed */
 async function loadStudy() {
   const progressRef = doc(db, "studyProgress", participantId);
