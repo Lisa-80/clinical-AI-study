@@ -917,7 +917,19 @@ async function loadStudy() {
 
     // Prevent completed participants from restarting.
 if (data.completed === true || data.stage === "completed") {
-  document.getElementById("studyScreen").style.display = "none";
+
+  // Hide all study and questionnaire sections.
+  [
+    "studyScreen",
+    "demographicsScreen",
+    "scalesScreen",
+    "maximizerScreen",
+    "stressScreen",
+    "thankYouScreen"
+  ].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.style.display = "none";
+  });
 
   alert(
     "You have already completed this study. Thank you for participating."
