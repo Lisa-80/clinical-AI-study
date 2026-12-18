@@ -856,23 +856,146 @@ window.submitCase = async function () {
   if (!validateCase()) {
     return;
   }
-  saveCurrentCase();
-  updateReviewSummary();
+
+  const actionButton = document.getElementById("actionButton");
+
+  // Prevent repeated clicks while saving.
+  if (actionButton.disabled) return;
+  actionButton.disabled = true;
+
+  const caseNumber = currentCase;
+
   try {
-    await setDoc(
-      doc(db, "responses", participantId),
+    // Only the final case should use this function.
+    if (caseNumber !== totalCases) {
+      throw new Error("Not the final case.");
+    }
 
-      {
-        participantId,
-        studyArm,
-        currentCase,
-        surveyVersion: "2026-11-11",
+    // Collect Case 10 responses.
+    saveCurrentCase();
 
-        responses: caseResponses,
+    const response = caseResponses[caseResponses.length - 1];
 
-        submitted: new Date().toISOString(),
-      },
+    const progressRef = doc(
+      db,
+      "studyProgress",
+      participantId
     );
+
+    const responsesRef = doc(
+      db,
+      "responses",
+      participantId
+    );
+
+    // Save the final case and advance the study atomically.
+    const savedResponses = await runTransaction(
+      db,
+      async (transaction) => {
+
+        const progressSnapshot =
+          await transaction.get(progressRef);
+
+        const responsesSnapshot =
+          await transaction.get(responsesRef);
+
+        if (!progressSnapshot.exists()) {
+          throw new Error("Study progress not found.");
+        }
+
+        const data = progressSnapshot.data();
+
+        // Prevent completed participants from submitting.
+        if (data.completed === true ||
+            data.stage === "completed") {
+          throw new Error("Study already completed.");
+        }
+
+        // Prevent duplicate or outdated submissions.
+        if (data.stage !== "cases" ||
+            data.currentCase !== caseNumber) {
+          throw new Error("Case already submitted.");
+        }
+
+        const existingResponses = data.responses || [];
+
+        if (existingResponses.some(
+          r => r.caseNumber === caseNumber
+        )) {
+          throw new Error("Duplicate case submission.");
+        }
+
+        // Do not overwrite an existing final response.
+        if (responsesSnapshot.exists()) {
+          throw new Error("Final responses already exist.");
+        }
+
+        const allResponses = [
+          ...existingResponses,
+          response
+        ];
+
+        if (allResponses.length !== totalCases) {
+          throw new Error("Incomplete case responses.");
+        }
+
+        // Save the complete clinical case dataset.
+        transaction.set(responsesRef, {
+          participantId,
+          studyArm,
+          currentCase: caseNumber,
+          surveyVersion: "2026-11-11",
+          responses: allResponses,
+          submitted: new Date().toISOString()
+        });
+
+        // Advance to demographics in the same transaction.
+        transaction.update(progressRef, {
+          responses: allResponses,
+          currentCase: totalCases + 1,
+          stage: "demographics",
+          updated: new Date().toISOString()
+        });
+
+        return allResponses;
+      }
+    );
+
+    // Update local state after successful saving.
+    caseResponses = savedResponses;
+    currentCase = totalCases + 1;
+
+    // Preserve the existing questionnaire transition.
+    document.getElementById("studyScreen").style.display =
+      "none";
+
+    document.getElementById("demographicsScreen").style.display =
+      "block";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    console.error("Final case submission failed:", error);
+
+    // Remove the unsaved local response.
+    if (caseResponses[caseResponses.length - 1]
+        ?.caseNumber === caseNumber) {
+      caseResponses.pop();
+    }
+
+    alert(
+      "This case could not be submitted. " +
+      "It may already have been submitted in another tab. " +
+      "Please refresh the page."
+    );
+
+  } finally {
+    actionButton.disabled = false;
+  }
+};
 
     // document.body.innerHTML = `
     //     <div style="
