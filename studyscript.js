@@ -595,18 +595,45 @@ window.nextCase = async function () {
   if (!validateCase()) {
     return;
   }
-  saveCurrentCase();
-  currentCase++;
-  await saveProgress();
-  resetCaseForm();
 
-  if (currentCase <= totalCases) {
+  const actionButton = document.getElementById("actionButton");
+  actionButton.disabled = true;
+
+  const caseNumber = currentCase;
+
+  try {
+    // Collect the current case response.
+    saveCurrentCase();
+    const response = caseResponses[caseResponses.length - 1];
+
+    // Save through Firestore's protected transaction.
+    await saveCaseSafely(caseNumber, response);
+
+    // Advance only after Firestore confirms the save.
+    currentCase++;
+    resetCaseForm();
+
     showCase(currentCase - 1);
-    caseStartTime = Date.now();
+
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: "smooth"
     });
+
+  } catch (error) {
+    console.error("Case submission failed:", error);
+
+    // Remove the unsaved response from local memory.
+    if (caseResponses[caseResponses.length - 1]?.caseNumber === caseNumber) {
+      caseResponses.pop();
+    }
+
+    alert(
+      "This case could not be saved. It may already have been submitted in another tab. Please refresh the page."
+    );
+
+  } finally {
+    actionButton.disabled = false;
   }
 };
 
