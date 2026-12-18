@@ -1762,6 +1762,40 @@ function addAIFill(containerId, value) {
     </span>
 `;
 
+  const deleteBtn = document.createElement("button");
+deleteBtn.type = "button";
+deleteBtn.textContent = "×";
+deleteBtn.title = "Remove AI recommendation";
+deleteBtn.setAttribute("aria-label", "Remove AI recommendation");
+deleteBtn.className = "inline-add-btn";
+
+deleteBtn.onclick = function () {
+  // Uncheck all AI checkboxes for this recommendation.
+  document.querySelectorAll(".ai-checkbox").forEach(checkbox => {
+    if (checkbox.dataset.value === value) {
+      checkbox.checked = false;
+    }
+  });
+
+  // Remove the recommendation from AI tracking.
+  const index = aiSelections.indexOf(value);
+
+  if (index !== -1) {
+    aiSelections.splice(index, 1);
+  }
+
+  // Remove all displayed copies of this recommendation.
+  document.querySelectorAll("[data-ai]").forEach(item => {
+    if (item.dataset.ai === value) {
+      item.remove();
+    }
+  });
+
+  // Refresh the review section.
+  updateReviewSummary();
+};
+
+row.appendChild(deleteBtn);
   container.appendChild(row);
 }
 
@@ -1860,10 +1894,29 @@ function addGrowingRow(containerId) {
 
     addGrowingRow(containerId);
   };
-  row.appendChild(input);
-  row.appendChild(addBtn);
+ const deleteBtn = document.createElement("button");
+deleteBtn.type = "button";
+deleteBtn.textContent = "×";
+deleteBtn.title = "Remove this response";
+deleteBtn.setAttribute("aria-label", "Remove this response");
+deleteBtn.className = "inline-add-btn";
 
-  document.getElementById(containerId).appendChild(row);
+deleteBtn.onclick = function () {
+  const container = document.getElementById(containerId);
+
+  if (container.querySelectorAll(".dynamic-row").length === 1) {
+    input.value = "";
+  } else {
+    row.remove();
+  }
+
+  updateReviewSummary();
+};
+
+row.appendChild(input);
+row.appendChild(addBtn);
+row.appendChild(deleteBtn);
+document.getElementById(containerId).appendChild(row);
 }
 
 document.addEventListener("input", updateReviewSummary);
