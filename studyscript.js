@@ -1736,7 +1736,64 @@ document.addEventListener("change", function (e) {
     }
   }
   updateReviewSummary();
+  updateManualEntryVisibility("tests-ai");
+  updateManualEntryVisibility("management-ai");
 });
+
+function updateManualEntryVisibility(aiContainerId) {
+  const manualId = aiContainerId.replace("-ai", "-manual");
+  const manual = document.getElementById(manualId);
+  const ai = document.getElementById(aiContainerId);
+
+  if (!manual || !ai) return;
+
+  const aiRows = [...ai.querySelectorAll(".dynamic-row[data-ai]")];
+  const manualRows = [...manual.querySelectorAll(".dynamic-row")];
+
+  // Restore any + button previously moved into an AI row.
+  ai.querySelectorAll(".manual-add-button").forEach(button => {
+    const homeRow = button._manualRow;
+    if (homeRow && homeRow.isConnected) {
+      homeRow.insertBefore(
+        button,
+        homeRow.querySelector("button")
+      );
+    }
+  });
+
+  manualRows.forEach(row => {
+    const input = row.querySelector("input");
+    if (!input) return;
+
+    const isEmpty = input.value.trim() === "";
+
+    // Hide empty manual rows only when AI rows exist.
+    row.style.display =
+      aiRows.length > 0 && isEmpty ? "none" : "";
+  });
+
+  if (aiRows.length === 0) return;
+
+  // Find the empty manual row containing the + button.
+  const emptyRow = manualRows.find(row => {
+    const input = row.querySelector("input");
+    return input && input.value.trim() === "";
+  });
+
+  if (!emptyRow) return;
+
+  const addBtn = emptyRow.querySelector(".manual-add-button");
+  if (!addBtn) return;
+
+  // Remember where the button belongs.
+  addBtn._manualRow = emptyRow;
+
+  // Move + beside the last selected AI recommendation.
+  const lastAIRow = aiRows[aiRows.length - 1];
+  const deleteBtn = lastAIRow.querySelector("button");
+
+  lastAIRow.insertBefore(addBtn, deleteBtn);
+}
 
 function addAIFill(containerId, value) {
   const container = document.getElementById(containerId);
@@ -1750,16 +1807,12 @@ function addAIFill(containerId, value) {
   row.className = "dynamic-row";
   row.dataset.ai = value;
 
-  row.innerHTML = `
+row.innerHTML = `
     <input
         type="text"
         value="${value}"
         readonly
         class="ai-filled">
-
-    <span class="tag tag-ai">
-        AI
-    </span>
 `;
 
   const deleteBtn = document.createElement("button");
@@ -1784,6 +1837,17 @@ deleteBtn.onclick = function () {
     aiSelections.splice(index, 1);
   }
 
+// Return any manual + buttons before removing AI rows.
+document.querySelectorAll("[data-ai] .manual-add-button")
+  .forEach(button => {
+    const homeRow = button._manualRow;
+
+    if (homeRow && homeRow.isConnected) {
+      homeRow.appendChild(button);
+    }
+  });
+
+
   // Remove all displayed copies of this recommendation.
   document.querySelectorAll("[data-ai]").forEach(item => {
     if (item.dataset.ai === value) {
@@ -1791,12 +1855,15 @@ deleteBtn.onclick = function () {
     }
   });
 
-  // Refresh the review section.
-  updateReviewSummary();
+// Refresh the review section and reposition the + button.
+updateReviewSummary();
+updateManualEntryVisibility("tests-ai");
+updateManualEntryVisibility("management-ai");
 };
 
 row.appendChild(deleteBtn);
   container.appendChild(row);
+  updateManualEntryVisibility(containerId);
 }
 
 function removeAIFill(value) {
@@ -1826,6 +1893,8 @@ document.querySelectorAll(".care-btn").forEach((btn) => {
     this.classList.add("selected");
 
     updateReviewSummary();
+    updateManualEntryVisibility("tests-ai");
+updateManualEntryVisibility("management-ai");
   });
 });
 
@@ -1877,23 +1946,44 @@ function addGrowingRow(containerId) {
   const addBtn = document.createElement("button");
 
   addBtn.type = "button";
-  addBtn.className = "inline-add-btn";
+  addBtn.className = "inline-add-btn manual-add-button";
   addBtn.textContent = "+";
 
-  addBtn.onclick = function () {
-    const container = document.getElementById(containerId);
+addBtn.onclick = function () {
+  const container = document.getElementById(containerId);
 
-    const existingEmpty = [...container.querySelectorAll("input")].find(
-      (i) => i.value.trim() === "",
+  // If + is beside an AI recommendation,
+  // restore its manual input.
+  if (addBtn._manualRow &&
+      addBtn.parentElement !== addBtn._manualRow) {
+
+    const manualRow = addBtn._manualRow;
+    const input = manualRow.querySelector("input");
+
+    manualRow.insertBefore(
+      addBtn,
+      manualRow.querySelector("button")
     );
 
-    if (existingEmpty) {
-      existingEmpty.focus();
-      return;
-    }
+    manualRow.style.display = "";
+    input.style.display = "";
+    input.focus();
+    return;
+  }
 
-    addGrowingRow(containerId);
-  };
+  const emptyInput = [...container.querySelectorAll("input")]
+    .find(input => input.value.trim() === "");
+
+  if (emptyInput) {
+    emptyInput.style.display = "";
+    emptyInput.parentElement.style.display = "";
+    emptyInput.focus();
+    return;
+  }
+
+  addGrowingRow(containerId);
+};
+
  const deleteBtn = document.createElement("button");
 deleteBtn.type = "button";
 deleteBtn.textContent = "×";
@@ -1911,6 +2001,9 @@ deleteBtn.onclick = function () {
   }
 
   updateReviewSummary();
+  updateManualEntryVisibility("tests-ai");
+updateManualEntryVisibility("management-ai");
+
 };
 
 row.appendChild(input);
@@ -1927,3 +2020,5 @@ updateReviewSummary();
 addGrowingRow("diagnoses");
 addGrowingRow("tests-manual");
 addGrowingRow("management-manual");
+updateManualEntryVisibility("tests-ai");
+updateManualEntryVisibility("management-ai");
