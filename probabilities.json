@@ -304,7 +304,7 @@
     "presentation": "Summary: 48-year-old man with several months of bilateral testicular/groin heaviness and tightness that is not position- or activity-dependent, with one testicle appearing larger than the other. Concurrent onset of erectile dysfunction. Reports daytime urinary frequency (~6 times/day) without nocturia and intermittent foamy urine. No prior major illnesses, surgeries, or medications; drinks alcohol on weekends and works as a forklift driver. No family history of urologic disease. No systemic symptoms reported.",
     "diagnosisID": "ErectileDysfunction",
     "probability": 45,
-    "diagnosisName": "Erectile dysfuction",
+    "diagnosisName": "Erectile dysfunction",
     "cantMiss": false,
     "description": "Inability to achieve or maintain an erection",
     "Rank": 1
