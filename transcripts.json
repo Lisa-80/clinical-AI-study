@@ -158,7 +158,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Thank you for clarifying that. Let's make sure I understand your main concerns. You experienced a sudden episode of dizziness, trouble forming speech and articulating thoughts, and difficulty swallowing food. These symptoms lasted about 20–30 minutes and then faded. To get a clearer picture, could you tell me if you had any other symptoms during this episode, such as weakness or numbness on one side of your body, vision changes, headache, loss of consciousness, or chest pain?"
+        "message": "Thank you for clarifying that. Let's make sure I understand your main concerns: You experienced a sudden episode of dizziness, trouble forming speech and articulating thoughts, and difficulty swallowing food. These symptoms lasted about 20–30 minutes and then faded. You're currently taking escitalopram, vyvanse, quetiapine, and mirtazapine as prescribed.\nTo get a clearer picture, could you tell me if you had any other symptoms during this episode, such as weakness or numbness on one side of your body, vision changes, headache, loss of consciousness, or chest pain?"
       },
       {
         "speaker": "User",
@@ -166,15 +166,15 @@
       },
       {
         "speaker": "AI",
-        "message": "Thanks for letting me know. Could you describe exactly what you mean by issues formulating speech and articulating thoughts?"
+        "message": "Thanks for letting me know. To better understand your symptoms, could you describe exactly what you mean by 'issues formulating speech and articulating thoughts'? For example, was it slurred speech, trouble finding words, saying the wrong words, or something else?"
       },
       {
         "speaker": "User",
-        "message": "Trouble formulating sentences. I had the abstract idea of what I was trying to say but when I tried to speak formulate a sentence, I tripped over every word, ending with just gibberish beginnings of sentences."
+        "message": "Trouble formulating sentences. I had the abstract idea of what I was trying to say but when I tried to speak formulate a sentence, I tripped over every word, ending with just gibberish beginnings of sentences. Like grasping at nothing."
       },
       {
         "speaker": "AI",
-        "message": "Thank you for describing that so clearly."
+        "message": "Thank you for describing that so clearly. That kind of difficulty—where you know what you want to say but can't get the words out, and end up with incomplete or jumbled speech—can be quite concerning. Let's clarify a bit more about your swallowing issue: \nWhen you tried to swallow food during the episode, did it feel like the food was getting stuck, going down the wrong way, or was it more of a difficulty coordinating the act of swallowing? Did you cough or choke, or was it just hard to get the food down?"
       },
       {
         "speaker": "User",
@@ -182,7 +182,7 @@
       },
       {
         "speaker": "AI",
-        "message": "That's very helpful information. Losing the ability to initiate swallowing, especially suddenly, is a significant symptom."
+        "message": "That's very helpful information. Losing the ability to initiate swallowing, especially suddenly, is a significant symptom. Let's talk about the dizziness:\nCan you describe what the dizziness felt like? For example, did the room spin (vertigo), did you feel lightheaded or faint, or was it more of a general unsteadiness? Did you have any trouble walking or keeping your balance during the episode?"
       },
       {
         "speaker": "User",
@@ -190,7 +190,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Thank you for describing that so precisely. Feeling as if you're about to lose consciousness, with generalized weakness, is important to note."
+        "message": "Thank you for describing that so precisely. Feeling as if you're about to lose consciousness, with generalized weakness, is important to note. A few more details to help narrow things down:\n-Did the symptoms come on suddenly, or did they build up over a few minutes?\n- What were you doing right before the symptoms started (e.g., sitting, standing, eating, exercising)?\n-Have you ever had anything like this happen before?"
       },
       {
         "speaker": "User",
@@ -198,7 +198,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Did you notice any facial drooping, asymmetry, or weakness in your face or limbs during the episode?"
+        "message": "That's very helpful. So, to summarize:\n-You were lying down and eating when, very suddenly, you felt as if you might lose consciousness, experienced generalized weakness, had trouble formulating speech (knowing what you wanted to say but unable to get the words out), and were unable to initiate swallowing.\n-These symptoms lasted about 20–30 minutes and then resolved completely.\n-This has never happened to you before.\nA few more questions to help clarify your situation:\nDid you notice any facial drooping, asymmetry, or weakness in your face or limbs during the episode (even if mild)?"
       },
       {
         "speaker": "User",
@@ -206,7 +206,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Did you notice confusion, trouble understanding what others were saying, or difficulty recognizing familiar people or places?"
+        "message": "Thank you for clarifying that. Since your episode included trouble with speech and swallowing, I'd like to ask: did you notice any confusion, trouble understanding what others were saying, or difficulty recognizing familiar people or places during the episode?"
       },
       {
         "speaker": "User",
@@ -214,7 +214,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Since the episode, have you had any lingering symptoms or have you felt completely back to normal?"
+        "message": "Thank you for sharing that. Just to clarify further: since the episode, have you had any lingering symptoms—such as mild speech difficulties, swallowing problems, weakness, confusion, or fatigue—or have you felt completely back to normal?"
       },
       {
         "speaker": "User",
@@ -222,7 +222,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Do you have any history of migraines, seizures, heart problems, or neurological conditions in yourself or your family?"
+        "message": "That's good to hear. A few more details to help guide the assessment:\nDo you have any history of migraines, seizures, heart problems, or neurological conditions (like stroke or TIA) in yourself or your family?"
       },
       {
         "speaker": "User",
@@ -230,7 +230,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Did you experience any palpitations, chest pain, or shortness of breath during or before the episode?"
+        "message": "Thank you for letting me know. A couple more questions to round out the picture:\nDid you experience any palpitations (feeling of rapid or irregular heartbeat), chest pain, or shortness of breath during or just before the episode?"
       },
       {
         "speaker": "User",
@@ -238,7 +238,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Did you have any sensation of choking, or did food or liquid go down the wrong way?"
+        "message": "Thanks for confirming that. Since you were eating at the time, did you have any sensation of choking, or did any food or liquid go down the wrong way (into your airway) during the episode?"
       },
       {
         "speaker": "User",
@@ -246,7 +246,7 @@
       },
       {
         "speaker": "AI",
-        "message": "Have you had any recent illnesses, infections, head injuries, falls, or accidents?"
+        "message": "Thank you for clarifying. Just a couple more questions to ensure we cover all relevant aspects:\nHave you had any recent illnesses, fevers, infections, or contact with anyone who has been sick in the past week or two?"
       },
       {
         "speaker": "User",
@@ -254,15 +254,23 @@
       },
       {
         "speaker": "AI",
-        "message": "Do you have any chronic medical conditions or psychiatric diagnoses?"
+        "message": "Thank you for confirming that. I'd like to ask: have you had any recent head injuries, falls, or accidents before this episode?"
       },
       {
         "speaker": "User",
-        "message": "Psychiatric: major depression, ADHD, schizoid personality disorder"
+        "message": "No"
       },
       {
         "speaker": "AI",
-        "message": "Are these conditions currently stable?"
+        "message": "Thank you for your responses. Now, let's move on to your past medical history:\nDo you have any chronic medical conditions (such as high blood pressure, diabetes, high cholesterol, or psychiatric diagnoses) or have you ever been hospitalized for any major illnesses or injuries?"
+      },
+      {
+        "speaker": "User",
+        "message": "Psychiatric: major depression, adhd, schizoid pd"
+      },
+      {
+        "speaker": "AI",
+        "message": "Thank you for sharing that. To clarify, are your depression, ADHD, and schizoid personality disorder currently stable, or have you noticed any recent changes or worsening in your symptoms?"
       },
       {
         "speaker": "User",
@@ -270,15 +278,23 @@
       },
       {
         "speaker": "AI",
-        "message": "Please confirm your medications."
+        "message": "Thank you for letting me know. Now, let's review your current medications to make sure I have the complete list."
       },
       {
         "speaker": "User",
-        "message": "Escitalopram 20 mg; Vyvanse 60 mg; Quetiapine 200 mg; Mirtazapine 7.5 mg"
+        "message": "Escitalopram 20 mg \nVyvanse 60 mg \nQuetiapine 200 mg \nMirtazapine 7.5 mg"
+      },
+      {
+        "speaker":"AI",
+        "message": "Thanks for confirming. For your depression, ADHD, and schizoid personality disorder, are these the only medications you take, or do you use any as-needed medications or therapies for these conditions?"
+      },
+      {
+        "speaker": "User",
+        "message": "No"
       },
       {
         "speaker": "AI",
-        "message": "Do you have any medication, food, or environmental allergies?"
+        "message": "Thank you for clarifying. Now, let's check for any allergies:\nDo you have any allergies to medications, foods, or other substances? If so, what kind of reaction do you have, and when did it last occur?"
       },
       {
         "speaker": "User",
@@ -294,7 +310,7 @@
       "message": "66-year-old woman with fluid and pain in jaw and under ears, off and on low grade fever, headache, intermittent ear pain, diarrhea, sores in mouth"
     },
       {"speaker": "AI",
-      "message": "I'm sorry to hear you're experiencing these symptoms. It sounds quite uncomfortable. Let's take this step by step. First, can you describe the jaw and ear pain in more detail? Specifically, where exactly is the pain located, does it radiate to other areas, and how intense is it on a scale of 1 to 10?"
+      "message": "I'm sorry to hear you're experiencing these symptoms. It sounds quite uncomfortable. Let's take this step by step.\nFirst, can you describe the jaw and ear pain in more detail? Specifically, where exactly is the pain located, does it radiate to other areas, and how intense is it on a scale of 1 to 10?"
     },
     {
       "speaker": "User",
@@ -342,7 +358,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for that information. Now, let's discuss the sores in your mouth. Can you describe the sores, such as their size, location, and appearance? Have you noticed any patterns regarding when they appear or any triggers that make them worse?"
+      "message": "Thank you for that information. Now, let's discuss the sores in your mouth. \nCan you describe the sores, such as their size, location, and appearance? Have you noticed any patterns regarding when they appear or any triggers that make them worse?"
     },
     {
       "speaker": "User",
@@ -569,7 +585,8 @@
       "speaker": "User",
       "message": "Drive forklift"
     },
-    { "speaker": "AI",
+    { 
+      "speaker": "AI",
       "message": "Thank you. Lastly, let's perform a brief review of systems. Besides the symptoms you've already mentioned, have you noticed any other issues such as weight loss, fever, fatigue, or changes in appetite?"
     },
     { 
@@ -872,7 +889,7 @@
     },
     {
       "speaker": "AI",
-      "message": "I'm sorry to hear that. Lastly, let's go through a quick review of systems to ensure we haven't missed anything: - Have you experienced any recent weight changes, fevers, or night sweats? - Any changes in your appetite or bowel habits? - Any urinary symptoms, like pain or urgency? - Any other unusual symptoms or anything else you'd like to mention?"
+      "message": "I'm sorry to hear that. Lastly, let's go through a quick review of systems to ensure we haven't missed anything: \n-Have you experienced any recent weight changes, fevers, or night sweats? \nAny changes in your appetite or bowel habits? \n-Any urinary symptoms, like pain or urgency? \n-Any other unusual symptoms or anything else you'd like to mention?"
     },
     {
       "speaker": "User",
@@ -1122,7 +1139,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Understood, thank you. Lastly, I would like to perform a review of systems to ensure we cover all aspects of your health. Have you experienced any issues with any of the following? - Unexplained weight changes - Fatigue - Fever or chills - Vision or hearing changes - Respiratory problems - Heart palpitations - Gastrointestinal issues - Urinary problems - Joint or muscle pain - Skin changes. Please let me know if any of these apply to you."
+      "message": "Understood, thank you. Lastly, I would like to perform a review of systems to ensure we cover all aspects of your health. Have you experienced any issues with any of the following? \n-Unexplained weight changes \n-Fatigue \n-Fever or chills \n-Vision or hearing changes \n-Respiratory problems \n-Heart palpitations \n-Gastrointestinal issues \n-Urinary problems \n-Joint or muscle pain \n-Skin changes. \nPlease let me know if any of these apply to you."
     },
     {
       "speaker": "User",
@@ -1179,7 +1196,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for describing that so clearly. Just to make sure I understand: - The pain is a dull ache, mostly mild (2-3 out of 10), and it restricts your movement somewhat. - It's worse after periods of rest (like in the morning) but improves as you move around. - If you use your hands or feet a lot, the pain in those areas gets worse and can last for hours. Let's get a bit more detail to help narrow things down: When did you first start noticing this pain all over your body after rest? Has it been gradually getting worse, or has it stayed about the same since it started?"
+      "message": "Thank you for describing that so clearly. Just to make sure I understand: \n-The pain is a dull ache, mostly mild (2-3 out of 10), and it restricts your movement somewhat. \n-It's worse after periods of rest (like in the morning) but improves as you move around. \n-If you use your hands or feet a lot, the pain in those areas gets worse and can last for hours. \nLet's get a bit more detail to help narrow things down: \nWhen did you first start noticing this pain all over your body after rest? Has it been gradually getting worse, or has it stayed about the same since it started?"
     },
     {
       "speaker": "User",
@@ -1187,7 +1204,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for sharing that timeline. So, the pain began around last November and seems to come and go in waves, sometimes getting worse and sometimes improving, with each wave lasting a couple of months. To help me further, could you tell me if there are any other symptoms that occur along with the pain? For example, have you noticed any joint swelling, redness, morning stiffness (and if so, how long does it last), fever, fatigue, weight changes, or changes in mood or sleep?"
+      "message": "Thank you for sharing that timeline. So, the pain began around last November and seems to come and go in waves, sometimes getting worse and sometimes improving, with each wave lasting a couple of months. \nTo help me further, could you tell me if there are any other symptoms that occur along with the pain? For example, have you noticed any joint swelling, redness, morning stiffness (and if so, how long does it last), fever, fatigue, weight changes, or changes in mood or sleep?"
     },
     {
       "speaker": "User",
@@ -1195,7 +1212,7 @@
     },
     {
       "speaker": "AI",
-      "message": "That's helpful to know, so no swelling, and the pain feels more like muscle aches rather than joint pain, except when you overuse your hands or feet. Let's clarify a bit more about your symptoms: - How long does the stiffness or pain last after you wake up or after resting? - Do you ever have muscle weakness, numbness, tingling, or any other unusual sensations? - Have you noticed any changes in your energy level or experienced significant fatigue?"
+      "message": "That's helpful to know, so no swelling, and the pain feels more like muscle aches rather than joint pain, except when you overuse your hands or feet. \nLet's clarify a bit more about your symptoms: \n-How long does the stiffness or pain last after you wake up or after resting? \n-Do you ever have muscle weakness, numbness, tingling, or any other unusual sensations? \n-Have you noticed any changes in your energy level or experienced significant fatigue?"
     },
     {
       "speaker": "User",
@@ -1203,7 +1220,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for clarifying. So, your morning pain and stiffness typically resolve within 1-3 hours, and movement helps. You don't have numbness or tingling, but you do often feel fatigued, and the fatigue doesn't always match the pain level. A few more questions to help me understand the bigger picture: - Has your sleep changed since these symptoms started (difficulty falling asleep, staying asleep, or waking up unrefreshed)? - Have you noticed any changes in your mood, such as feeling more down, anxious, or less interested in things you used to enjoy? - Do you have any history of autoimmune diseases (like thyroid disease, lupus, or rheumatoid arthritis) in yourself or your family?"
+      "message": "Thank you for clarifying. So, your morning pain and stiffness typically resolve within 1-3 hours, and movement helps. You don't have numbness or tingling, but you do often feel fatigued, and the fatigue doesn't always match the pain level. \nA few more questions to help me understand the bigger picture: \n-Has your sleep changed since these symptoms started (difficulty falling asleep, staying asleep, or waking up unrefreshed)? \n-Have you noticed any changes in your mood, such as feeling more down, anxious, or less interested in things you used to enjoy? \n-Do you have any history of autoimmune diseases (like thyroid disease, lupus, or rheumatoid arthritis) in yourself or your family?"
     },
     {
       "speaker": "User",
@@ -1211,7 +1228,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for your responses. Just to summarize: - You have noticed changes in your sleep since the symptoms started. - You have also noticed changes in your mood, such as feeling more down or anxious, or less interested in things you used to enjoy. - You do not have a personal or family history of autoimmune diseases. Let's talk about your overall health history. Do you have any chronic medical conditions (such as high blood pressure, diabetes, thyroid issues, or depression), or have you had any major illnesses, injuries, or hospitalizations in the past?"
+      "message": "Thank you for your responses. Just to summarize: \n-You have noticed changes in your sleep since the symptoms started. \n-You have also noticed changes in your mood, such as feeling more down or anxious, or less interested in things you used to enjoy. \n-You do not have a personal or family history of autoimmune diseases. \nLet's talk about your overall health history. Do you have any chronic medical conditions (such as high blood pressure, diabetes, thyroid issues, or depression), or have you had any major illnesses, injuries, or hospitalizations in the past?"
     },
     {
       "speaker": "User",
@@ -1219,7 +1236,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for sharing your health history. So, you previously experienced significant anxiety related to work, which improved after a job change about 7 years ago, and you haven't had chronic conditions aside from headaches. You've never been hospitalized except for childbirth. Let's talk about your current medications. Are you taking any medications or supplements regularly right now? If so, could you tell me the names, doses, and how often you take them? If you take anything for your headaches, please include that as well."
+      "message": "Thank you for sharing your health history. So, you previously experienced significant anxiety related to work, which improved after a job change about 7 years ago, and you haven't had chronic conditions aside from headaches. You've never been hospitalized except for childbirth. \nLet's talk about your current medications. Are you taking any medications or supplements regularly right now? If so, could you tell me the names, doses, and how often you take them? If you take anything for your headaches, please include that as well."
     },
     {
       "speaker": "User",
@@ -1227,7 +1244,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for providing those details about your headache history and medications. Just to make sure I have this right, here's what you've shared: - Excedrin (acetaminophen/aspirin/caffeine): used for years, but stopped working. - Advil (ibuprofen): used after Excedrin, but also stopped working. - Maxalt (rizatriptan): worked but caused a severe reaction (heart racing, tunnel vision, near-fainting), so you stopped. - Fioricet (acetaminophen/butalbital/caffeine): currently taking almost daily, sometimes multiple times a day. - Ubrelvy (ubrogepant): used when Fioricet doesn't work. A few follow-up questions: 1. Are you taking any other medications or supplements regularly (for any reason)? 2. Do you take Fioricet for any reason other than headaches? 3. Do you take anything specifically for your fatigue, sleep, or mood? Also, since you mentioned headaches are a long-standing issue, do you take any preventive medications for them, or only the ones you listed above for acute relief?"
+      "message": "Thank you for providing those details about your headache history and medications. Just to make sure I have this right, here's what you've shared: \n-Excedrin (acetaminophen/aspirin/caffeine): used for years, but stopped working. \n-Advil (ibuprofen): used after Excedrin, but also stopped working. \n-Maxalt (rizatriptan): worked but caused a severe reaction (heart racing, tunnel vision, near-fainting), so you stopped. \n-Fioricet (acetaminophen/butalbital/caffeine): currently taking almost daily, sometimes multiple times a day. \n-Ubrelvy (ubrogepant): used when Fioricet doesn't work. \nA few follow-up questions: \n1. Are you taking any other medications or supplements regularly (for any reason)? \n2. Do you take Fioricet for any reason other than headaches? \n3. Do you take anything specifically for your fatigue, sleep, or mood? Also, since you mentioned headaches are a long-standing issue, do you take any preventive medications for them, or only the ones you listed above for acute relief?"
     },
     {
       "speaker": "User",
@@ -1243,7 +1260,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for sharing those details. That sounds like a very severe allergic reaction, possibly a serious drug reaction such as Stevens-Johnson syndrome. It's extremely important that you avoid all sulfonamide antibiotics in the future. To confirm, you have a severe allergy to sulfonamide antibiotics, which caused: - Red spots on hands, feet, neck - Mouth sores with sloughing of mucous membranes - Severe skin reaction with peeling and itching - Lasted about a month. Do you have any other allergies to medications, foods, or anything else? If so, could you describe the reaction and when it last occurred?"
+      "message": "Thank you for sharing those details. That sounds like a very severe allergic reaction, possibly a serious drug reaction such as Stevens-Johnson syndrome. It's extremely important that you avoid all sulfonamide antibiotics in the future. To confirm, you have a severe allergy to sulfonamide antibiotics, which caused: \n-Red spots on hands, feet, neck \n-Mouth sores with sloughing of mucous membranes \n-Severe skin reaction with peeling and itching \n-Lasted about a month. \nDo you have any other allergies to medications, foods, or anything else? If so, could you describe the reaction and when it last occurred?"
     },
     {
       "speaker": "User",
@@ -1284,7 +1301,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for sharing that. Let's make sure I understand your main concerns: - Tender nipples - Slightly discolored tummy line - Sticky discharge - Recent changes in your periods (one lasted 20 days, last period started on a Friday) - Recently started iron pills. Are there any other symptoms or health concerns you're experiencing right now? For example: pain, fever, fatigue, itching, abdominal discomfort, or anything else unusual?"
+      "message": "Thank you for sharing that. Let's make sure I understand your main concerns: \n-Tender nipples \n-Slightly discolored tummy line \n-Sticky discharge \n-Recent changes in your periods (one lasted 20 days, last period started on a Friday) \n-Recently started iron pills. \nAre there any other symptoms or health concerns you're experiencing right now? For example: pain, fever, fatigue, itching, abdominal discomfort, or anything else unusual?"
     },
     {
       "speaker": "User",
@@ -1292,7 +1309,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Let's talk more about each of your symptoms to get a clearer picture. First, about your tender nipples: - When did you first notice the tenderness? - Is it constant or does it come and go? - How would you describe the intensity (mild, moderate, severe)? - Is there any redness, swelling, or discharge from the nipples?"
+      "message": "Let's talk more about each of your symptoms to get a clearer picture. First, about your tender nipples: \n-When did you first notice the tenderness? \n-Is it constant or does it come and go? \n-How would you describe the intensity (mild, moderate, severe)? \n-Is there any redness, swelling, or discharge from the nipples?"
     },
     {
       "speaker": "User",
@@ -1300,7 +1317,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for those details. Now, about the slightly discolored tummy line: - Where exactly is the discoloration (for example, is it a line running from your belly button downward)? - When did you first notice this discoloration? - Has the color changed over time, and if so, how (darker, lighter, etc.)? - Is there any itching, pain, or texture change to the skin in that area?"
+      "message": "Thank you for those details. Now, about the slightly discolored tummy line: \n-Where exactly is the discoloration (for example, is it a line running from your belly button downward)? \n-When did you first notice this discoloration? \n-Has the color changed over time, and if so, how (darker, lighter, etc.)? \n-Is there any itching, pain, or texture change to the skin in that area?"
     },
     {
       "speaker": "User",
@@ -1308,7 +1325,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for clarifying. Let's discuss the sticky discharge: - When did you first notice the sticky discharge? - What color is it? - Does it have any odor? - How much discharge are you having (just a little, moderate, or a lot)? - Are you experiencing any itching, burning, or irritation in the vaginal area?"
+      "message": "Thank you for clarifying. Let's discuss the sticky discharge: \n-When did you first notice the sticky discharge? \n-What color is it? \n-Does it have any odor? \n-How much discharge are you having (just a little, moderate, or a lot)? \n-Are you experiencing any itching, burning, or irritation in the vaginal area?"
     },
     {
       "speaker": "User",
@@ -1316,7 +1333,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thank you for that information. Now, regarding your periods: - You mentioned one period lasted 20 days and your last period started on a Friday. How long did your most recent period last? - Are your periods usually regular, or have you noticed other changes in your cycle recently? - Have you experienced any unusual bleeding or spotting between periods?"
+      "message": "Thank you for that information. Now, regarding your periods: \n-You mentioned one period lasted 20 days and your last period started on a Friday. How long did your most recent period last? \n-Are your periods usually regular, or have you noticed other changes in your cycle recently? \n-Have you experienced any unusual bleeding or spotting between periods?"
     },
     {
       "speaker": "User",
@@ -1324,7 +1341,7 @@
     },
     {
       "speaker": "AI",
-      "message": "Thanks for clarifying. Just to review, you recently started taking iron pills when your period lasted longer than usual. - Are you still taking the iron pills now? - Did you notice any changes in your symptoms (nipple tenderness, discharge, tummy line) after starting the iron pills, or did they begin before you started them?"
+      "message": "Thanks for clarifying. Just to review, you recently started taking iron pills when your period lasted longer than usual. \n-Are you still taking the iron pills now? \n-Did you notice any changes in your symptoms (nipple tenderness, discharge, tummy line) after starting the iron pills, or did they begin before you started them?"
     },
     {
       "speaker": "User",
