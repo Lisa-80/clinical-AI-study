@@ -1650,17 +1650,17 @@ function updateReviewSummary() {
 
             <div class="review-section">
                 <div class="review-label">Other Diagnoses</div>
-                <div>${diagnoses.join("<br>") || "None"}</div>
+                <div>${diagnoses.join(", ") || "None"}</div>
             </div>
 
             <div class="review-section">
                 <div class="review-label">Tests</div>
-                <div>${tests.join("<br>") || "None"}</div>
+                <div>${tests.join(", ") || "None"}</div>
             </div>
 
             <div class="review-section">
                 <div class="review-label">Management</div>
-                <div>${management.join("<br>") || "None"}</div>
+                <div>${management.join(", ") || "None"}</div>
             </div>
 
             <div class="review-section">
