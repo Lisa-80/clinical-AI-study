@@ -1746,7 +1746,7 @@ function updateManualEntryVisibility(aiContainerId) {
   const ai = document.getElementById(aiContainerId);
 
   if (!manual || !ai) return;
-
+ 
   const aiRows = [...ai.querySelectorAll(".dynamic-row[data-ai]")];
   const manualRows = [...manual.querySelectorAll(".dynamic-row")];
 
@@ -1772,27 +1772,6 @@ function updateManualEntryVisibility(aiContainerId) {
       aiRows.length > 0 && isEmpty ? "none" : "";
   });
 
-  if (aiRows.length === 0) return;
-
-  // Find the empty manual row containing the + button.
-  const emptyRow = manualRows.find(row => {
-    const input = row.querySelector("input");
-    return input && input.value.trim() === "";
-  });
-
-  if (!emptyRow) return;
-
-  const addBtn = emptyRow.querySelector(".manual-add-button");
-  if (!addBtn) return;
-
-  // Remember where the button belongs.
-  addBtn._manualRow = emptyRow;
-
-  // Move + beside the last selected AI recommendation.
-  const lastAIRow = aiRows[aiRows.length - 1];
-  const deleteBtn = lastAIRow.querySelector("button");
-
-  lastAIRow.insertBefore(addBtn, deleteBtn);
 }
 
 function addAIFill(containerId, value) {
@@ -1861,9 +1840,27 @@ updateManualEntryVisibility("tests-ai");
 updateManualEntryVisibility("management-ai");
 };
 
+// Add a + button beside every AI recommendation.
+const addBtn = document.createElement("button");
+addBtn.type = "button";
+addBtn.textContent = "+";
+addBtn.className = "inline-add-btn";
+addBtn.title = "Add a manual response";
+addBtn.setAttribute("aria-label", "Add a manual response");
+
+addBtn.onclick = function () {
+  addGrowingRow(containerId.replace("-ai", "-manual"));
+  const manualInputs = document.querySelectorAll(
+    `#${containerId.replace("-ai", "-manual")} input`
+  );
+  const lastInput = manualInputs[manualInputs.length - 1];
+  lastInput?.focus();
+};
+
+row.appendChild(addBtn);
 row.appendChild(deleteBtn);
-  container.appendChild(row);
-  updateManualEntryVisibility(containerId);
+container.appendChild(row);
+updateManualEntryVisibility(containerId);
 }
 
 function removeAIFill(value) {
